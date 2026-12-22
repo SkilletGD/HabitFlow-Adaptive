@@ -41,6 +41,10 @@ android {
     }
 }
 
+tasks.register("unitTestClasses") {
+    dependsOn("compileDebugUnitTestKotlin")
+}
+
 dependencies {
     // Core & Activity
     implementation(libs.androidx.core.ktx)
@@ -68,6 +72,7 @@ dependencies {
 
     // Hilt (con KSP)
     implementation(libs.hilt.android)
+    implementation(libs.hilt.navigation.compose)
     ksp(libs.hilt.compiler)
 
     // Room (con KSP)
